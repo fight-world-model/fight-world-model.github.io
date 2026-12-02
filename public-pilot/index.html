@@ -7,7 +7,7 @@
   <script>try{const q=new URLSearchParams(location.search),r=document.documentElement;const impact=q.get('opening')==='impact';if(q.get('intro')==='replay'){sessionStorage.removeItem(impact?'fwm-intro-seen-impact-v30':'fwm-intro-seen');const u=new URL(location.href);u.searchParams.delete('intro');history.replaceState(history.state,'',u);}r.dataset.introVariant=impact?'impact':'signal';if(!q.has('chapter')&&!sessionStorage.getItem(impact?'fwm-intro-seen-impact-v30':'fwm-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.dataset.intro='pending';}catch{}</script>
   <link rel="preload" as="font" type="font/woff2" href="fonts/DepartureMono-Regular.woff2" crossorigin><link rel="preload" as="image" href="assets/duo-reference-blue-v11.png"><link rel="preload" as="image" href="assets/fist-complete-v12.png">
   <link rel="preload" as="image" href="assets/fist-inbetween-v40.png"><link rel="stylesheet" href="teaser.css?v=v38-half-65"><script defer src="glitch.js?v=static-half-55"></script><script defer src="fracture.js?v=static-half-55"></script><script defer src="motion.js?v=horizontal-19"></script><script defer src="recovery.js?v=static-half-55"></script><script defer src="menu-art.js?v=v38-half-65"></script><script defer src="teaser.js?v=v38-half-65"></script>
-<link rel="stylesheet" href="pilot.css?v=static-half-55"><script defer src="pilot.js?v=intro-27"></script><script defer src="intro.js?v=static-half-55"></script><link rel="stylesheet" href="teaser-resources.css?v=resources-b-1"></head>
+<link rel="stylesheet" href="pilot.css?v=menu-film-rgb-63"><script defer src="pilot.js?v=intro-27"></script><script defer src="intro.js?v=static-half-55"></script><link rel="stylesheet" href="teaser-resources.css?v=resources-b-1"></head>
 <body data-state="idle" data-variant="fist" data-palette="klein" data-motion="cut" data-art="print" data-glass="portrait" data-composition="left" data-cover="subdued-deep">
   <section class="intro-film" aria-label="Opening montage" inert><video muted playsinline preload="none" poster="assets/intro-poster-v27.jpg" aria-label="Tekken, Dead or Alive and customized Street Fighter combat"></video><button class="intro-skip" type="button">SKIP INTRO →</button></section>
   <svg class="filters" aria-hidden="true"><defs>
@@ -66,7 +66,7 @@
         <a href="../?chapter=results" data-chapter="results"><span>Evaluation</span><small>MEASURE</small></a>
       </nav>
       <div class="chapter-note"><span id="chapter-label">INTERACTIVE PREVIEW</span><p id="chapter-description">Change the fighter. Change the arena.<br>Keep the interaction.</p></div>
-      <button class="menu-film" data-demo type="button" aria-label="Watch demo film"><span class="menu-film-mark" aria-hidden="true">▷</span><span>WATCH DEMO</span><span class="menu-film-time" aria-hidden="true">02:04</span></button>
+      <button class="menu-film" data-demo type="button" aria-label="Watch demo film"><span class="menu-film-label"><span class="menu-film-mark" aria-hidden="true"></span><span class="menu-film-text" data-text="WATCH DEMO FILM">WATCH DEMO FILM</span></span><span class="menu-film-time" aria-hidden="true">02:04</span></button>
     </section>
     <footer class="footer"><div class="palettes" role="group" aria-label="Color palette"><button type="button" data-palette-choice="red" aria-pressed="false"><i></i>RED</button><button type="button" data-palette-choice="klein" aria-pressed="true"><i></i>KLEIN BLUE</button></div></footer>
   </main>
