@@ -15,10 +15,42 @@
 #experience .masthead .watch-demo{margin-left:auto;border:1px solid #647071;padding:9px 14px;font:11px var(--mono);letter-spacing:.08em}
 #experience .masthead #menu-toggle{margin-left:0}
 .menu-film{display:flex;align-items:center;gap:12px;width:min(340px,calc(100% - 30px));margin:22px 0 0 30px;padding:14px 0 8px;border-top:1px solid #66706d70;text-align:left;color:var(--paper);font:12px/1.4 var(--mono);letter-spacing:.1em;transition:color 160ms ease,border-color 160ms ease}
-.menu-film-mark{font-size:18px;line-height:1;color:#a6b1ae;transition:color 160ms ease}
+/* A game-style play prompt, subordinate to the large chapter selections. */
+.menu-film-label{display:inline-flex;align-items:center;gap:11px;padding:5px 0;color:var(--paper);font-size:14px;font-weight:700;white-space:nowrap;text-shadow:1px 1px 0 #000;transition:color 160ms ease}
+.menu-film-mark{position:relative;display:grid;place-items:center;flex:none;width:27px;height:27px;border:1.5px solid var(--paper);border-radius:50%;background:#101719;box-shadow:1.5px 1.5px 0 var(--selection-accent,var(--accent));transition:border-color 160ms ease,box-shadow 160ms ease}
+.menu-film-mark::before{content:'';display:block;width:9px;height:11px;margin-left:2px;clip-path:polygon(0 0,100% 50%,0 100%);background:var(--selection-accent,var(--accent))}
 .menu-film-time{margin-left:auto;font-size:11px;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:#a6b1ae}
-.menu-film:hover{border-color:var(--paper)}.menu-film:hover .menu-film-mark{color:var(--accent)}
-.menu-film:focus-visible{outline:2px solid var(--paper);outline-offset:6px}
+.menu-film:hover .menu-film-label,.menu-film:focus-visible .menu-film-label{color:var(--paper)}
+.menu-film:hover .menu-film-mark,.menu-film:focus-visible .menu-film-mark{border-color:var(--paper);box-shadow:2px 2px 0 var(--selection-accent,var(--accent))}
+.menu-film:active .menu-film-mark{box-shadow:0 0 0 var(--accent)}
+/* A 208ms signal interruption every 5.2s; the surrounding layout stays still. */
+.menu-film-text{position:relative;display:inline-block}
+.menu-film-text::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0;color:var(--paper)}
+body[data-state=menu] .menu-film-text{animation:menu-film-rgb 5.2s steps(1,end) infinite}
+body[data-state=menu] .menu-film-text::after{animation:menu-film-slice 5.2s steps(1,end) infinite}
+body[data-state=menu] .menu-film-mark{animation:menu-film-icon-rgb 5.2s steps(1,end) infinite}
+@keyframes menu-film-rgb{
+ 0%,92%,96%,100%{transform:none;text-shadow:1px 1px 0 #000}
+ 92.4%{transform:translateX(-1px);text-shadow:2px 0 #ff3158,-2px 0 #25edf0}
+ 93.3%{transform:translateX(1px);text-shadow:-1px 0 #ff3158,2px 0 #25edf0}
+ 94.2%{transform:none;text-shadow:1px 1px 0 #000}
+ 94.8%{transform:translateX(-1px);text-shadow:2px 0 #25edf0,-2px 0 #ff3158}
+}
+@keyframes menu-film-slice{
+ 0%,92%,96%,100%{opacity:0;transform:none}
+ 92.4%{opacity:.9;clip-path:inset(22% 0 52%);transform:translateX(3px);text-shadow:-2px 0 #25edf0}
+ 93.3%{opacity:.8;clip-path:inset(57% 0 20%);transform:translateX(-3px);text-shadow:2px 0 #ff3158}
+ 94.2%{opacity:0}
+ 94.8%{opacity:.85;clip-path:inset(37% 0 44%);transform:translateX(2px);text-shadow:-2px 0 #25edf0}
+}
+@keyframes menu-film-icon-rgb{
+ 0%,92%,96%,100%{filter:none;transform:none}
+ 92.4%{filter:drop-shadow(2px 0 #ff3158) drop-shadow(-2px 0 #25edf0);transform:translateX(-1px)}
+ 93.3%{filter:drop-shadow(-1px 0 #ff3158) drop-shadow(1px 0 #25edf0);transform:translateX(1px)}
+ 94.2%{filter:none;transform:none}
+ 94.8%{filter:drop-shadow(1px 0 #25edf0) drop-shadow(-2px 0 #ff3158);transform:translateX(-1px)}
+}
+@media(prefers-reduced-motion:reduce){body[data-state=menu] .menu-film-text,body[data-state=menu] .menu-film-text::after,body[data-state=menu] .menu-film-mark{animation:none}.menu-film-label,.menu-film-mark{transition:none}}
 @media(max-width:700px){.menu-film{margin:16px 0 0 20px;width:min(260px,calc(100% - 20px));font-size:11px;padding-top:12px}}
 @media(max-height:750px) and (min-width:701px){.menu-film{margin-top:12px;padding-top:10px}}
 #resume-chapter{position:fixed;z-index:25;right:3.4vw;bottom:24px;border:1px solid #7a8584;box-shadow:3px 3px 0 var(--accent);background:#111719;color:var(--paper);font:12px var(--mono);padding:10px 16px}
@@ -75,7 +107,7 @@ html[data-recovery] .cover-plane > .duo{transform:translateX(var(--recovery-slip
 /* Keyboard selection speaks the same visual language as pointer selection. */
 :is(button,a):focus-visible{outline:none;box-shadow:inset 0 -2px 0 var(--selection-accent,var(--accent,#385cff))}
 #experience .command nav a:focus-visible{outline:none;box-shadow:none}
-#experience .menu-film:focus-visible{outline:none;background:#eae8df0d;color:var(--paper)}
+#experience .menu-film:focus-visible{outline:none;box-shadow:none}
 #advance:focus-visible{outline:none;box-shadow:none}
 #advance:focus-visible .enter-mark{border-color:var(--accent);background:var(--accent)}
 /* Change ink and selection backing together, avoiding a blank label for one frame. */
