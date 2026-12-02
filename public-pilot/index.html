@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fight World Model — Customizable Combat Through Visual Interaction Proxies</title>
+  <meta name="description" content="Customizable combat through visual interaction proxies. An interactive Fight World Model teaser.">
+  <script>try{const q=new URLSearchParams(location.search),r=document.documentElement;const impact=q.get('opening')==='impact';if(q.get('intro')==='replay'){sessionStorage.removeItem(impact?'fwm-intro-seen-impact-v30':'fwm-intro-seen');const u=new URL(location.href);u.searchParams.delete('intro');history.replaceState(history.state,'',u);}r.dataset.introVariant=impact?'impact':'signal';if(!q.has('chapter')&&!sessionStorage.getItem(impact?'fwm-intro-seen-impact-v30':'fwm-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.dataset.intro='pending';}catch{}</script>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/DepartureMono-Regular.woff2" crossorigin><link rel="preload" as="image" href="assets/duo-reference-blue-v11.png"><link rel="preload" as="image" href="assets/fist-complete-v12.png">
+  <link rel="preload" as="image" href="assets/fist-inbetween-v40.png"><link rel="stylesheet" href="teaser.css?v=v38-half-65"><script defer src="glitch.js?v=static-half-55"></script><script defer src="fracture.js?v=static-half-55"></script><script defer src="motion.js?v=horizontal-19"></script><script defer src="recovery.js?v=static-half-55"></script><script defer src="menu-art.js?v=v38-half-65"></script><script defer src="teaser.js?v=v38-half-65"></script>
+<link rel="stylesheet" href="pilot.css?v=static-half-55"><script defer src="pilot.js?v=intro-27"></script><script defer src="intro.js?v=static-half-55"></script></head>
+<body data-state="idle" data-variant="fist" data-palette="klein" data-motion="cut" data-art="print" data-glass="portrait" data-composition="left" data-cover="subdued-deep">
+  <section class="intro-film" aria-label="Opening montage" inert><video muted playsinline preload="none" poster="assets/intro-poster-v27.jpg" aria-label="Tekken, Dead or Alive and customized Street Fighter combat"></video><button class="intro-skip" type="button">SKIP INTRO →</button></section>
+  <svg class="filters" aria-hidden="true"><defs>
+    <clipPath id="impact-apertures" clipPathUnits="objectBoundingBox"></clipPath>
+    <clipPath id="idle-apertures" clipPathUnits="objectBoundingBox"></clipPath>
+    <filter id="idle-rgb" color-interpolation-filters="sRGB">
+      <feOffset in="SourceGraphic" dx="-4" result="left"/>
+      <feColorMatrix in="left" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+      <feOffset in="SourceGraphic" dx="4" result="right"/>
+      <feColorMatrix in="right" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cyan"/>
+      <feBlend in="red" in2="cyan" mode="screen"/>
+    </filter>
+  </defs></svg>
+  <main id="experience" aria-label="Fight World Model interactive teaser">
+    <div class="world-stage" aria-hidden="true">
+      <div class="stage-stripe"></div><div class="stage-type">MAKE<br>YOUR<br>MOVE.</div>
+      <img class="turn-pose" src="assets/turn.png" alt=""><div class="pose-frame"><img class="pose fist" src="assets/fist-complete-v12.png" alt=""></div>
+      <div class="stage-grid"></div>
+    </div>
+    <section class="cover-plane" aria-label="Opening">
+      <img class="duo" src="assets/duo-reference-blue-v11.png" alt="Ryu and Marie Rose stand back to back in shadow.">
+      <div class="cover-shade"></div>
+      <div class="titlebox">
+        <h1><img src="../media/title.png" alt="Fight World Model"></h1>
+        <div class="registration red" aria-hidden="true"></div><div class="registration blue" aria-hidden="true"></div><div class="slice" aria-hidden="true"></div>
+        <p class="subtitle">Customizable Combat Through Visual Interaction Proxies.</p>
+        <section class="teaser-credits" aria-label="Authors and affiliations">
+          <p class="credit-authors"><span>Jiahua Li<sup>1</sup></span><span>Zixu John</span><span>Tom Zhong</span><span>Ruicheng Zhang<sup>2</sup></span><span>Jun Zhou<sup>2</sup></span></p>
+          <p class="credit-authors"><span>Pengyu Long<sup>3</sup></span><span>Fuping Wu<sup>4</sup></span><span>Tianhao Xu</span><span>Yuhan Zheng<sup>1</sup></span><span>Zunnan Xu<sup>5,*</sup></span></p>
+          <div class="credit-institutions">
+            <span><sup>1</sup>University of Oxford</span><span><sup>2</sup>Tsinghua University</span>
+            <span><sup>3</sup>ShanghaiTech University</span><span><sup>4</sup>Imperial College London</span><span><sup>5</sup>Nanyang Technological University</span>
+            <span class="credit-corresponding"><sup>*</sup>Corresponding author</span>
+          </div>
+        </section>
+      </div>
+      <p class="teaser-motto">THE WORLD IS YOUR FIGHT.</p>
+      <button id="advance" class="advance" type="button"><span class="enter-mark" aria-hidden="true"></span><span>SCROLL TO BREAK IN</span></button>
+      <div class="idle-glitch" aria-hidden="true" inert hidden><div class="idle-scene"></div></div>
+    </section>
+    <div class="impact-glitch" aria-hidden="true" inert hidden><div class="impact-scene"></div></div>
+    <canvas id="glass" aria-hidden="true"></canvas>
+    <header class="masthead"><a class="brand" href="#" aria-label="Replay opening">F<span>W</span>M<span class="brand-slash">/</span></a><p>VISUAL INTERACTION PROXIES<br><span>CUSTOMIZABLE COMBAT</span></p><button type="button" class="watch-demo" data-demo>Watch demo</button><button id="menu-toggle" type="button">Open menu</button></header>
+    <section class="command" aria-label="Chapter navigation" inert>
+      <p class="command-caption">YOUR NEXT MOVE</p>
+      <nav aria-label="Research chapters">
+        <a href="../?chapter=interactive-preview" data-chapter="interactive-preview" class="selected"><span>Preview</span><small>PLAY</small></a>
+        <a href="../?chapter=lab" data-chapter="lab"><span>Results</span><small>EXPLORE</small></a>
+        <a href="../?chapter=rules" data-chapter="rules"><span>Rules</span><small>REWRITE</small></a>
+        <a href="../?chapter=method" data-chapter="method"><span>Method</span><small>UNDERSTAND</small></a>
+        <a href="../?chapter=results" data-chapter="results"><span>Evaluation</span><small>MEASURE</small></a>
+      </nav>
+      <div class="chapter-note"><span id="chapter-label">INTERACTIVE PREVIEW</span><p id="chapter-description">Change the fighter. Change the arena.<br>Keep the interaction.</p></div>
+      <button class="menu-film" data-demo type="button" aria-label="Watch demo film"><span class="menu-film-mark" aria-hidden="true">▷</span><span>WATCH DEMO</span><span class="menu-film-time" aria-hidden="true">02:01</span></button>
+    </section>
+    <footer class="footer"><div class="palettes" role="group" aria-label="Color palette"><button type="button" data-palette-choice="red" aria-pressed="false"><i></i>RED</button><button type="button" data-palette-choice="klein" aria-pressed="true"><i></i>KLEIN BLUE</button></div></footer>
+  </main>
+  <section id="chapter-view" hidden aria-label="Research chapter">
+    <header class="pilot-bar">
+      <button id="back-menu" type="button" aria-label="Back to menu"><svg class="menu-symbol" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg> MENU</button>
+      <nav class="chapter-tabs" aria-label="Research chapters">
+        <button data-route="interactive-preview" type="button">Preview</button><button data-route="lab" type="button">Results</button><button data-route="rules" type="button">Rules</button><button data-route="method" type="button">Method</button><button data-route="results" type="button">Evaluation</button>
+      </nav>
+      <button class="film-tab" data-demo type="button"><span aria-hidden="true">▷</span> Demo film</button>
+    </header>
+    <iframe id="chapter-frame" title="Fight World Model research page" src="reader.html?v=credits-58"></iframe>
+    <section id="film-view" hidden aria-labelledby="film-title">
+      <div class="film-heading"><div><p>FIGHT WORLD MODEL / DEMO FILM</p><h2 id="film-title">THE WORLD<br>IS YOUR FIGHT.</h2></div><button id="film-return" type="button">Return to Preview</button></div>
+      <div class="film-screen"><video id="demo-film" controls playsinline preload="metadata" poster="../media/hero/full-demo.webp" aria-label="Fight World Model demo film"><source src="https://github.com/fight-world-model/fight-world-model.github.io/releases/download/v2-media/no-opening.mp4" type="video/mp4"></video><button id="film-play" type="button"><span aria-hidden="true">▷</span> PLAY FILM</button></div>
+      <div class="film-caption"><span>Customizable combat through visual interaction proxies.</span><button id="film-fullscreen" type="button">Fullscreen</button></div>
+    </section>
+    <div id="reader-error" hidden role="alert"><p>The chapter could not load.</p><button type="button" id="reader-retry">Try again</button><a href="reader.html#interactive-preview" target="_blank" rel="noopener">Open research page</a></div>
+  </section>
+  <div class="pilot-transition" aria-hidden="true"><span></span></div>
+  <button id="resume-chapter" type="button" hidden>Resume Preview</button>
+  <div class="cut-wipe" aria-hidden="true"></div>
+  <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+</body></html>

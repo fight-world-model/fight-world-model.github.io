@@ -1,0 +1,43 @@
+/* The illustrated panorama keeps its typography. The session has one pixel-mono system. */
+@font-face{
+ font-family:'FWM Terminal';src:url('fonts/DepartureMono-Regular.woff2') format('woff2');
+ font-weight:400;font-style:normal;font-display:swap;
+}
+html[data-workspace-look] #interactive-preview #start-session{
+ --terminal-font:'FWM Terminal','SFMono-Regular',Consolas,'Liberation Mono',monospace;
+ --terminal-command:22px;--terminal-text:11px;
+ --terminal-label:#5a707a;--terminal-value:#263d47;
+ font:400 var(--terminal-text)/1.5 var(--terminal-font);
+ font-synthesis:none;font-variant-numeric:tabular-nums;font-kerning:none;
+}
+html[data-workspace-look] #interactive-preview #start-session :is(h3,button,div,p,output,dt,dd,span,i){
+ font-family:var(--terminal-font);font-size:var(--terminal-text);font-weight:400;
+ font-style:normal;line-height:1.5;letter-spacing:0;
+}
+/* One large command; every label and readout shares the same small grid. */
+html[data-workspace-look] #interactive-preview #start-session .session-command,
+html[data-workspace-look] #interactive-preview #start-session .session-command span{
+ font-size:var(--terminal-command);line-height:1.5;letter-spacing:0;
+}
+html[data-workspace-look] #interactive-preview #start-session :is(#session-heading,#session-close,#plate-title,#wipe-hint,.render-metadata dt,.render-metadata p){
+ letter-spacing:.055em;text-transform:uppercase;color:var(--terminal-label);
+}
+html[data-workspace-look] #interactive-preview #start-session :is(#session-operation,#session-progress,#session-status,.render-metadata dd){
+ color:var(--terminal-value);letter-spacing:0;text-transform:none;
+}
+html[data-workspace-look] #interactive-preview #start-session #session-heading{color:var(--terminal-value)}
+html[data-workspace-look] #interactive-preview #start-session #session-operation{margin:11px 0 8px}
+html[data-workspace-look] #interactive-preview #start-session #session-status{margin-top:8px}
+html[data-workspace-look] #interactive-preview #start-session #plate-title{margin-bottom:5px}
+html[data-workspace-look] #interactive-preview #start-session #wipe-hint{color:var(--ink);padding:2px 4px}
+html[data-workspace-look] #interactive-preview #start-session .render-metadata{padding-block:0}
+html[data-workspace-look] #interactive-preview #start-session .render-metadata p{margin:0 0 11px}
+html[data-workspace-look] #interactive-preview #start-session .render-metadata dl{gap:9px}
+html[data-workspace-look] #interactive-preview #start-session .render-metadata dt{margin:0 0 2px}
+html[data-workspace-look] #interactive-preview #start-session .render-metadata dd{margin:0}
+html[data-workspace-look=ink] #interactive-preview #start-session .session-terminal{--terminal-value:#e2e9e5}
+@media(max-width:680px){
+ html[data-workspace-look] #interactive-preview #start-session{--terminal-command:22px}
+ html[data-workspace-look] #interactive-preview #start-session .render-metadata p{margin-bottom:8px}
+}
+@media(max-width:380px){html[data-workspace-look] #interactive-preview #start-session{--terminal-command:11px}}
