@@ -9,7 +9,7 @@
   const titleSignal=new Image();titleSignal.src='assets/demo-title-signal-v39.webp';
   let active=null;
   function cancel(){active?.stop(false);}
-  function play({host=null,blackHold=120,loadingCue=false,onDone=()=>{}}={}){
+  function play({host=null,blackHold=120,loadingCue=false,playbackRate=1,onDone=()=>{}}={}){
     cancel();
     const ownHost=!host;
     if(ownHost){host=document.createElement('div');host.className='teaser-recovery';host.setAttribute('aria-hidden','true');host.inert=true;document.body.append(host);}
@@ -40,7 +40,7 @@
     function motion(){if(reduced.matches)stop(true);}
     function paint(now){
       if(stopped)return;
-      const elapsed=now-start-lead,ratio=Math.min(devicePixelRatio,1.5);
+      const elapsed=(now-start)*playbackRate-lead,ratio=Math.min(devicePixelRatio,1.5);
       if(cue){
         const wall=now-start;cue.style.visibility=wall>=60&&wall<blackHold?'visible':'hidden';
         // A short cinematic cue, synchronized to the handoff rather than network work.
@@ -117,5 +117,5 @@
     document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',motion);
     if(reduced.matches)stop(true);else paint(start);
   }
-  window.fwmRecovery={play,cancel};
+  window.fwmRecovery={play,cancel,ready:Promise.all([grain.decode(),titleSignal.decode()]).catch(()=>{})};
 })();
