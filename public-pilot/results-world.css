@@ -1,0 +1,141 @@
+/* Results: two equal instruments around the existing central comparison. */
+#lab>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#lab .gallery-stage{background:#e8ece9;background-image:none;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);height:clamp(330px,46svh,475px)}
+#lab .gallery-stage::before,#lab .gallery-stage::after{display:none}
+#lab .gallery-picture{width:min(48cqw,calc(clamp(265px,46svh,475px)*var(--ratio)))}
+#lab .gallery-stage .player-rail{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:28px 88px 29px 53px minmax(0,1fr);align-self:stretch;align-content:stretch;gap:0;padding:0;border:0;background:#edf0ec;overflow-wrap:normal}
+#lab .player-rail[data-player='1']{grid-column:1;grid-row:1;border-right:1px solid #bdc5c7}
+#lab .player-rail[data-player='2']{grid-column:3;grid-row:1;border-left:1px solid #bdc5c7}
+#lab .player-rail>span,#lab .player-rail>small{background:#dfe5e2;min-height:28px;border-bottom:1px solid #c4cecb;padding-inline:12px}
+#lab .player-rail>small{font-size:9px;letter-spacing:.03em}
+#lab .player-rail .controller{grid-row:2;grid-column:1/-1;min-height:0;padding:6px 4px;flex-wrap:nowrap}
+#lab .player-rail>strong{grid-row:3;grid-column:1/-1;align-self:center;text-align:center;font:600 11px/1.3 var(--project-font);padding:0 10px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#lab .player-rail>output{display:none}
+#lab .combat-health{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;margin:0 14px;padding:5px 0 7px;border-block:1px solid #c4cecb;min-width:0}
+#lab .combat-health h4,#lab .combat-history h4{font:400 10px/1.3 var(--project-font);letter-spacing:.07em;margin:0;color:#536774}
+#lab .combat-health b{grid-column:2;grid-row:1/3;font:600 22px/1 var(--project-font);color:var(--player)}
+#lab .combat-health svg{width:100%;height:17px;grid-row:2;grid-column:1;overflow:visible}
+#lab .combat-health path{fill:none;stroke:var(--player);stroke-width:1.6;vector-effect:non-scaling-stroke}
+#lab .combat-health small{font:9px/1.2 var(--project-font);grid-row:2;grid-column:1;color:#536774;background:#edf0ec;width:fit-content;padding-right:8px}
+#lab .combat-health svg{opacity:.25}
+#lab .combat-history{grid-row:5;grid-column:1/-1;align-self:stretch;min-height:0;padding:10px 14px 8px;position:relative;display:flex;flex-direction:column}
+#lab .combat-history header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+#lab .combat-history header small{font:9px/1.3 var(--project-font);color:#657887}
+#lab .combat-recent{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1}
+#lab .combat-history ol{list-style:none;padding:0;margin:0;display:grid;gap:3px}
+#lab .combat-history ol+ol{margin-top:5px;padding-top:5px;border-top:1px solid #d5dcd7}
+#lab .combat-history li{display:flex;gap:6px;align-items:baseline;font:400 11px/1.4 'Helvetica Neue',Arial,sans-serif;color:#536774}
+#lab .combat-history time{flex:0 0 30px;font:400 10px/1.4 var(--project-font);color:#657887}
+#lab .combat-history .history-message{font:inherit;color:inherit;letter-spacing:0;min-width:0;overflow-wrap:anywhere}
+#lab .combat-history .history-kind{font:400 8px/1.4 var(--project-font);font-style:normal;color:#657887;margin-right:6px;letter-spacing:.02em}
+#lab .combat-history [data-tone=damage]{color:#b52e48}
+#lab .combat-history [data-tone=heal]{color:#17734d}
+#lab .combat-history [data-tone=guard]{color:#2852a0}
+#lab .history-archive{margin-top:6px;font:10px/1.3 'Helvetica Neue',Arial,sans-serif}
+#lab .history-archive[hidden]{display:none}
+#lab .history-archive summary{cursor:pointer;color:#536774;width:fit-content;padding:2px 0}
+#lab .history-records{position:absolute;bottom:30px;left:8px;right:8px;z-index:10;max-height:230px;overflow:auto;overscroll-behavior:contain;padding:10px;background:#edf0ec;border:1px solid #a9b9bb;box-shadow:3px 3px #172025}
+#lab .player-rail:has(.history-archive[open]){z-index:5}
+#lab .gallery-games::after{top:calc(100% + 9px)}
+#lab .gallery-heading{margin-bottom:26px}
+@media(max-width:1000px){
+ #lab .gallery-stage{height:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lab .gallery-picture{grid-column:1/-1;grid-row:1;width:min(100%,calc(clamp(265px,46svh,475px)*var(--ratio)))}
+ #lab .gallery-stage .player-rail{grid-row:2;height:350px}
+ #lab .player-rail[data-player='1']{grid-column:1}
+ #lab .player-rail[data-player='2']{grid-column:2}
+}
+@media(max-width:600px){
+ #lab .player-rail>span,#lab .player-rail>small{padding-inline:6px}
+ #lab .player-rail>small{font-size:7px}
+ #lab .combat-health{margin-inline:8px}
+ #lab .combat-history{padding-inline:8px}
+ #lab .combat-history h4{font-size:9px;letter-spacing:0}
+ #lab .combat-history header{gap:3px}
+ #lab .combat-history li{font-size:10px;gap:4px}
+ #lab .combat-history time{font-size:9px;flex-basis:26px}
+ #lab .combat-history .history-kind{display:block}
+ #lab .gallery-heading{row-gap:16px;margin-bottom:30px}
+}
+/* Keep the label, trace, and value in separate columns. */
+#lab .combat-health{grid-template-columns:minmax(0,1fr) 90px auto}
+#lab .combat-health b{grid-column:3;grid-row:1/3}
+#lab .combat-health svg{grid-column:2;grid-row:1/3;width:90px;height:24px;opacity:.65}
+#lab .combat-health small{grid-column:1;grid-row:2;padding-right:0;background:none}
+@media(max-width:600px){
+ #lab .combat-health{grid-template-columns:minmax(0,1fr) auto}
+ #lab .combat-health b{grid-column:2;font-size:18px}
+ #lab .combat-health svg{display:none}
+ #lab .combat-health small{font-size:8px}
+}
+/* V19: bounded tracks prevent a busy event list from growing into playback. */
+#lab .gallery-stage{grid-template-rows:minmax(0,1fr)}
+#lab .gallery-stage .player-rail{height:auto;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#lab .combat-history{overflow:hidden}
+#lab .combat-history>header,#lab .history-archive{flex-shrink:0}
+#lab .combat-recent{flex:1 1 0;min-height:0}
+#lab .gallery-toolbar{position:relative;z-index:2}
+#lab .history-records{max-height:calc(100% - 44px);box-shadow:none}
+#lab .gallery-title{flex-wrap:wrap}
+#lab .gallery-title h3{margin-right:auto}
+#lab .combat-layout-switch{display:flex;gap:4px;align-items:center}
+#lab .combat-layout-switch button{font:10px/1.3 var(--project-font);padding:6px 8px;border:1px solid #536167;background:transparent;color:#b7c3c5;cursor:pointer}
+#lab .combat-layout-switch button[aria-pressed=true]{background:#e5e8df;color:#172025;border-color:#e5e8df;box-shadow:2px 2px 0 var(--pilot-accent)}
+#lab .combat-layout-switch button:focus-visible{outline:2px solid #f4f2ea;outline-offset:3px}
+#lab .estimated-hp{display:none}
+#lab .combat-health[data-estimated=true]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:3px}
+#lab .combat-health[data-estimated=true] b,#lab .combat-health[data-estimated=true] svg{display:none}
+#lab .combat-health[data-estimated=true] small{grid-column:1;grid-row:3}
+#lab .combat-health[data-estimated=true] .estimated-hp{display:block;grid-column:1;grid-row:2;height:7px;width:100%;background:#d1d9d5;border:1px solid #b2c0bd}
+#lab .estimated-hp i{display:block;width:var(--estimated-hp,0%);height:100%;background:var(--player)}
+@media(min-width:1101px){
+ #lab[data-combat-layout=horizontal] .gallery-stage .player-rail{grid-template-columns:minmax(0,1fr) 132px;grid-template-rows:28px minmax(0,1fr) 40px 84px}
+ #lab[data-combat-layout=horizontal] .player-rail[data-player='2']{grid-template-columns:132px minmax(0,1fr)}
+ #lab[data-combat-layout=horizontal] .player-rail>span{grid-column:1;grid-row:1}
+ #lab[data-combat-layout=horizontal] .player-rail>small{grid-column:2;grid-row:1;font-size:8px}
+ #lab[data-combat-layout=horizontal] .combat-history{grid-column:1;grid-row:2/-1;border-right:1px solid #c4cecb;padding:12px 10px 9px}
+ #lab[data-combat-layout=horizontal] .player-rail .controller{grid-column:2;grid-row:2;align-self:center;flex-direction:column;gap:9px;padding:8px 4px}
+ #lab[data-combat-layout=horizontal] .player-rail>strong{grid-column:2;grid-row:3;font-size:10px}
+ #lab[data-combat-layout=horizontal] .combat-health{grid-column:2;grid-row:4;margin:0 10px 12px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px}
+ #lab[data-combat-layout=horizontal] .combat-health h4{grid-column:1/-1}
+ #lab[data-combat-layout=horizontal] .combat-health b{grid-column:2;grid-row:2;font-size:18px}
+ #lab[data-combat-layout=horizontal] .combat-health small{grid-column:1;grid-row:2;font-size:8px}
+ #lab[data-combat-layout=horizontal] .combat-health svg{display:none}
+ #lab[data-combat-layout=horizontal] .player-rail[data-player='2'] .combat-history{grid-column:2;border-right:0;border-left:1px solid #c4cecb}
+ #lab[data-combat-layout=horizontal] .player-rail[data-player='2'] :is(.controller,.combat-health),
+ #lab[data-combat-layout=horizontal] .player-rail[data-player='2']>strong{grid-column:1}
+ #lab[data-combat-layout=horizontal] .combat-history h4{font-size:9px;letter-spacing:.015em}
+ #lab[data-combat-layout=horizontal] .combat-history header{flex-wrap:wrap;gap:4px}
+ #lab[data-combat-layout=horizontal] .combat-history li{gap:4px}
+ #lab[data-combat-layout=horizontal] .combat-history time{flex-basis:27px;font-size:9px}
+ #lab[data-combat-layout=horizontal] .combat-history .history-kind{display:block;font-size:8px}
+ #lab[data-combat-layout=horizontal] .combat-health[data-estimated=true]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+ #lab[data-combat-layout=horizontal] .combat-health[data-estimated=true] small{grid-row:3}
+}
+@media(max-width:1000px){
+ #lab .gallery-stage{grid-template-rows:auto 350px}
+ #lab .gallery-stage .player-rail{height:350px;min-height:0}
+}
+@media(max-width:600px){
+ #lab .combat-layout-switch{width:100%;justify-content:flex-end}
+ #lab .combat-layout-switch button{font-size:9px;padding:5px 7px}
+}
+/* Allow the four-row Tekken pad to fit inside the stacked action track too. */
+#lab[data-combat-layout=stacked] .gallery-stage .player-rail{grid-template-rows:28px 104px 29px 53px minmax(0,1fr)}
+@media(max-width:1100px){#lab .gallery-stage .player-rail{grid-template-rows:28px 104px 29px 53px minmax(0,1fr)}}
+/* V21: use the same outer player header and inner action heading as Rules. */
+#lab .player-rail>span{grid-column:1/-1;grid-row:1}
+#lab .player-rail[data-player='2']>span{justify-content:flex-end}
+#lab .player-rail>small{grid-column:1/-1;grid-row:2;align-self:start;justify-content:flex-start;background:none;border:0;min-height:0;margin:10px 0 0;padding:0 10px;font:400 10px/1.3 var(--project-font);letter-spacing:.04em;color:#536774;text-align:left;z-index:1;pointer-events:none}
+@media(min-width:1101px){
+ #lab[data-combat-layout=horizontal] .gallery-stage .player-rail{grid-template-rows:28px minmax(0,1fr) 30px 68px}
+ #lab[data-combat-layout=horizontal] .player-rail>span{grid-column:1/-1;grid-row:1}
+ #lab[data-combat-layout=horizontal] .player-rail>small{grid-column:2;grid-row:2;margin-top:12px;font-size:10px}
+ #lab[data-combat-layout=horizontal] .player-rail[data-player='2']>small{grid-column:1}
+ #lab[data-combat-layout=horizontal] .player-rail .controller{padding:30px 4px 8px}
+}
+@media(max-width:1100px){
+ #lab .gallery-stage .player-rail{grid-template-rows:28px 124px 29px 53px minmax(0,1fr)}
+ #lab .player-rail .controller{padding:28px 4px 6px}
+}
+@media(max-width:600px){#lab .player-rail>small{font-size:9px;padding-inline:8px}}

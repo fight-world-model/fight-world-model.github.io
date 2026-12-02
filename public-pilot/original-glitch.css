@@ -1,0 +1,46 @@
+/* Ported from original main 8cb60bb exhibit.css. Timings, offsets, colors and keyframes preserved. */
+@keyframes cover-cut{0%,47%{filter:none;opacity:1}51%,58%{filter:invert(1);opacity:1}64%{opacity:1;filter:none}100%{opacity:0}}
+@keyframes title-jump{0%{transform:none}14%{transform:scale(1.055,.99)}34%{transform:scale(.97,1.02)}52%{transform:scale(1.12,.98)}74%{transform:scale(1.01)}100%{transform:none}}
+@keyframes registration{0%,100%{opacity:0}12%,53%{opacity:.95;transform:translateX(calc(var(--dir)*10px));clip-path:inset(9% 0 26%)}31%,68%{opacity:.91;transform:translateX(calc(var(--dir)*-6px));clip-path:inset(28% 0 7%)}}
+@keyframes shear{0%,100%{opacity:0}25%,57%{opacity:1;clip-path:inset(35% 0 58%);transform:translateX(27px)}42%,69%{opacity:.8;clip-path:inset(64% 0 31%);transform:translateX(-20px)}}
+@media (prefers-reduced-motion: no-preference) {
+  .cover-plane {
+    /* Clean upper strip from the first 12 frames of the V34 opening, at film speed. */
+    background-image: url('../media/opening-grain-v34.webp');
+  }
+  .idle-glitch {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    clip-path: url(#idle-apertures);
+  }
+  .idle-scene {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #101617 url('../media/opening-grain-v34.webp') repeat center / min(100vw, 1200px) auto;
+    filter: url(#idle-rgb) contrast(1.16) invert(.085);
+    animation: idle-slip 330ms steps(1, end) both;
+  }
+  .idle-scene h1 { position: relative; }
+  .idle-scene h1 img { visibility: hidden; }
+  .idle-scene h1 canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: brightness(0) invert(.91);
+    animation: needle-forward 330ms steps(1, end) both;
+  }
+  .idle-scene h1 canvas:last-child { animation-name: needle-return; }
+  @keyframes needle-forward { 0%, 64% { opacity: 1; } 35%, 100% { opacity: 0; } }
+  @keyframes needle-return { 0%, 64%, 100% { opacity: 0; } 35% { opacity: 1; } }
+  @keyframes idle-slip {
+    0% { transform: translateX(var(--slip)); }
+    35% { transform: translateX(calc(-.7 * var(--slip))); }
+    64% { transform: translateX(calc(.35 * var(--slip))); }
+    85%, 100% { transform: none; opacity: .35; }
+  }
+}

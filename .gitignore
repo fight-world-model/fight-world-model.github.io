@@ -1,5 +1,3 @@
 .DS_Store
-qa/
-tools/
 __pycache__/
-*.pyc
+public-pilot/preview/

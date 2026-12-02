@@ -1,0 +1,7 @@
+/* Blue research page with one red Arena counterpoint. Original UI stays blue. */
+html[data-public-palette=duel] .white .spot.arena .pickTag{background:#b51f35}
+html[data-public-palette=duel] .white .spot.arena:is(:hover,:focus-visible,[aria-expanded=true]) .pickTag{background:#871b2b}
+html[data-public-palette=duel] .white .spot.arena:focus-visible{outline-color:#b51f35}
+.public-arena-ink{position:absolute;inset:0;pointer-events:none;clip-path:inset(74.45% 67.40% 16.50% 26.35%);display:none}
+.public-arena-ink img{display:block;width:100%;height:auto;filter:url(#public-red-ink);mix-blend-mode:multiply}
+html[data-public-palette=duel] .public-arena-ink{display:block}

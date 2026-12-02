@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fight World Model · Customizable Combat through Visual Interaction Proxies</title><link rel="stylesheet" href="assets/css/style.css?v=project-type"><script defer src="assets/js/gallery-data.js?v=keycaps-3"></script><script defer src="assets/js/references.js"></script><script defer src="assets/js/opening.js?v=demo-nav-theme"></script><script defer src="assets/js/cover-art.js?v=sf2-backdrops"></script><script defer src="assets/js/exhibit.js?v=edit-player"></script><link rel="stylesheet" href="assets/css/exhibit.css?v=klein-labels"><link rel="stylesheet" href="assets/css/start-session.css?v=wide-wave"><script defer src="assets/js/start-session.js?v=compact-cast"></script>
+<link rel="stylesheet" href="assets/css/gallery.css?v=pad-palette"><script defer src="assets/js/sf2-actions.js?v=p2-sonic-boom"></script><script defer src="assets/js/gallery.js?v=controller-heading"></script>
+</head>
+<body><main>
+<section class="combat-hero" id="opening" aria-labelledby="hero-title">
+  <div class="combat-hero-background" aria-hidden="true">
+    <div class="combat-hero-shot combat-hero-airbase">
+      <video muted loop playsinline preload="none" poster="media/hero/sf2-airbase.webp" data-src="media/hero/sf2-airbase.mp4"></video>
+    </div>
+    <div class="combat-hero-shot combat-hero-tekken">
+      <video muted loop playsinline preload="none" poster="media/hero/tekken-yakushima.webp" data-src="media/hero/tekken-yakushima.mp4"></video>
+    </div>
+    <div class="combat-hero-shot combat-hero-shrine">
+      <video muted loop playsinline preload="none" poster="media/hero/sf2-shrine.webp" data-src="media/hero/sf2-shrine.mp4"></video>
+    </div>
+    <div class="combat-hero-shot combat-hero-doa">
+      <video muted loop playsinline preload="none" poster="media/hero/doa6-muscle-ring.webp" data-src="media/hero/doa6-muscle-ring.mp4"></video>
+    </div>
+  </div>
+  <div class="combat-hero-title">
+    <h1 id="hero-title"><img src="media/title.png" width="552" height="101" alt="Fight World Model"></h1>
+    <p>Customizable Combat through Visual Interaction Proxies</p>
+    <a class="combat-hero-link" href="#demo">Watch Demo <span aria-hidden="true">↓</span></a>
+  </div>
+  <button id="combat-background-playback" type="button" hidden>Pause background</button>
+</section>
+<div class="research-chapters">
+<nav class="chapterbar" aria-label="Project chapters"><a href="#opening" class="wordmark" aria-label="Fight World Model — back to title">Fight World Model</a><div><a href="#demo">Demo</a><a href="#interactive-preview">Preview</a><a href="#lab">Results</a><a href="#rules">Rules</a><a href="#method">Method</a><a href="#results">Evaluation</a></div></nav>
+<section id="demo" aria-labelledby="demo-title">
+  <div class="demo-scroll-stage">
+    <h2 class="demo-heading" id="demo-title">Demo</h2>
+    <div class="demo-content">
+      <div class="demo-frame">
+        <dialog class="demo-player" aria-label="Fight World Model demo player" open>
+          <div class="demo-theater-shade" aria-hidden="true"></div>
+          <div class="demo-player-inner">
+            <video class="demo-video" controls playsinline preload="none" poster="media/hero/full-demo.webp" src="media/demo-v34.mp4" aria-label="Fight World Model full demo"></video>
+            <button class="demo-size-toggle" type="button" hidden>Expand video</button>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="interactive-preview" aria-labelledby="interactive-preview-title">
+  <h2 id="interactive-preview-title">Interactive preview</h2>
+  <div class="white">
+    <div class="panorama"><img src="media/stage.webp" width="1920" height="595" loading="lazy" alt="Ryu and Marie Rose face each other in a mountain landscape drawn in pale blue."></div>
+    <button class="start" id="start"><span aria-hidden="true">▸</span> Press Start</button>
+    <section id="start-session" aria-labelledby="session-heading" hidden>
+      <header class="session-bar"><h3 id="session-heading" tabindex="-1"><span aria-hidden="true">■</span> FWM / Render session</h3><button id="session-close" type="button" aria-label="Close preview" title="Close preview">TTY 01 ×</button></header>
+      <div class="console-columns">
+        <div class="session-terminal"><div class="session-command"><span aria-hidden="true">%</span> <span id="session-command">fwm run --interactive</span></div>
+          <p id="session-operation">Compiling interaction proxy</p>
+          <div class="compile-line">
+            <span class="compile-track"><input id="session-scrub" type="range" min="0" max="100" value="0" aria-label="Fighter reveal percentage" disabled></span>
+            <output id="session-progress" for="session-scrub session-wipe" aria-live="off">000%</output>
+          </div>
+          <p id="session-status" role="status">Fighter state</p>
+        </div>
+        <div class="session-output">
+          <div id="plate-title">State / Interaction proxy</div>
+          <div class="wipe-control"><div class="session-plate">
+            <img id="session-base" src="media/start-session/grid.webp" width="584" height="254" alt="Interaction proxy for Ryu and Marie Rose">
+            <img class="session-fighters" src="media/start-session/fighters.webp?v=sf2-backdrops" width="584" height="254" alt="Ryu and Marie Rose at the same positions">
+            <span class="session-cast-wave" aria-hidden="true"><img src="media/start-session/hadouken-paper.webp" width="240" height="123" alt=""></span>
+            <span class="scan-head" aria-hidden="true"><i>‹ ›</i></span>
+            <span id="wipe-hint">Drag to compare</span>
+          </div><input id="session-wipe" type="range" min="0" max="100" value="0" aria-label="Reveal the fighters over the proxy" aria-describedby="wipe-hint" disabled></div>
+          <p id="session-cast">Illustration · Ryu × Marie Rose · Regional Airport</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+<section id="lab" aria-labelledby="labtitle">
+  <header class="gallery-heading"><h2 id="labtitle">Combat gallery</h2>
+    <div class="gallery-games" aria-label="Game" role="group"></div>
+  </header>
+  <div class="replay-mount"></div>
+  <a class="joint-link" href="media/gallery/joint-customization.pdf" target="_blank" rel="noopener">Combined character, arena and skill edits <span>Paper figure ↗</span></a>
+</section>
+<section id="rules" aria-labelledby="rules-title">
+  <header class="rule-intro">
+    <div><p class="eyebrow">Counterfactual experiment</p><h2 id="rules-title">Rule Intervention</h2></div>
+    <p>Replay the same initial state and actions with the same references and text. Change the rule and watch whose health changes on impact.</p>
+  </header>
+  <div class="rule-choices" role="group" aria-label="Choose a rule intervention"></div>
+  <p class="rule-note"></p>
+  <div class="replay-mount"></div>
+</section>
+<template id="replay-card">
+  <article class="gallery-card">
+    <header class="gallery-title"><h3 class="gallery-name"></h3><span class="gallery-source">Rendered RGB</span></header>
+    <div class="gallery-stage">
+      <aside class="player-rail" data-player="1"><span>P1</span><small>PROXY ACTION</small><div class="controller"><div class="controller-pad" role="img"></div><div class="controller-caps" aria-hidden="true"></div></div><strong></strong><output></output></aside>
+      <div class="gallery-picture">
+        <img class="gallery-poster"  alt="">
+        <canvas class="gallery-image" role="img" aria-label="Selected combat replay"></canvas>
+        <div class="fighter-mark" aria-hidden="true" hidden></div>
+        <div class="gallery-lanes"></div>
+      </div>
+      <aside class="player-rail" data-player="2"><span>P2</span><small>PROXY ACTION</small><div class="controller"><div class="controller-pad" role="img"></div><div class="controller-caps" aria-hidden="true"></div></div><strong></strong><output></output></aside>
+    </div>
+    <video class="gallery-media" muted loop playsinline preload="none" hidden></video>
+    <div class="gallery-toolbar">
+      <div class="gallery-modes" role="group" aria-label="Replay view"></div>
+      <div class="gallery-transport"><button class="gallery-play" type="button" aria-label="Play replay">▶</button><input type="range" class="gallery-seek" min="0" max="89" value="0" aria-label="Replay frame"><output class="gallery-frame">F 000</output></div>
+    </div>
+    <div class="gallery-input" hidden></div>
+    <div class="gallery-picker"><div class="gallery-groups" role="group" aria-label="Customization"></div>
+    <div class="gallery-cases" role="group" aria-label="Select a recorded case"></div></div>
+  </article>
+</template>
+<section id="method" aria-labelledby="methodTitle">
+<div class="methodhead"><div><p class="eyebrow">Method · Figure 2</p><h2 id="methodTitle" tabindex="-1">Fight World Model</h2></div><p>The engine executes combat rules. A compiler maps the resulting states and events to a visual proxy, which conditions the video renderer alongside appearance references.</p></div>
+<figure class="overview" aria-label="Figure 2. Overview of Fight World Model">
+<div class="figure-choices" role="group" aria-label="Explore a customization flow">
+  <button data-edit="overview" aria-pressed="true">Overview</button>
+  <button data-edit="appearance" aria-pressed="false">Character / Arena Customization</button>
+  <button data-edit="rule" aria-pressed="false">Mechanism / Rule Customization</button>
+</div>
+<div class="diagram"><img src="media/method/figure2.webp" width="2400" height="1372" alt="Four panels show the Proxy Engine, Interaction Proxy Compilation, Video Renderer, and Appearance &amp; Identity Binding.">
+<svg id="figure-flow" viewBox="0 0 2400 1372" aria-hidden="true">
+  <defs>
+    <marker id="figure-rule-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="var(--figure-rule-color)"/>
+    </marker>
+    <marker id="figure-appearance-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="var(--figure-appearance-color)"/>
+    </marker>
+  </defs>
+  <g data-trace="rule">
+    <g class="figure-flow-step">
+      <rect x="60" y="410" width="403" height="123" rx="4"/>
+      <rect x="554" y="399" width="483" height="115" rx="9"/>
+      <path d="M463 456H550"/>
+    </g>
+    <g class="figure-flow-step">
+      <rect x="1080" y="399" width="396" height="115" rx="9"/>
+      <rect x="1579" y="116" width="223" height="402" rx="9"/>
+      <rect x="1857" y="116" width="411" height="366" rx="9"/>
+      <path d="M1037 455H1076"/>
+      <path d="M1476 455H1518V314H1575"/>
+      <path d="M1802 314H1853"/>
+    </g>
+    <g class="figure-flow-step">
+      <rect x="404" y="652" width="306" height="320" rx="4"/>
+      <path d="M2044 532V566H556V575"/>
+      <path d="M556 972V982H728V1022"/>
+    </g>
+    <g class="figure-flow-step">
+      <rect x="60" y="1139" width="764" height="115" rx="4"/>
+      <rect x="999" y="1038" width="398" height="294" rx="4"/>
+      <path d="M564 1079V1123H442V1137"/>
+      <path d="M824 1208H862"/>
+      <path d="M952 1208H995"/>
+    </g>
+  </g>
+  <g data-trace="appearance">
+    <g class="figure-flow-step">
+      <rect x="1479" y="893" width="849" height="303" rx="8"/>
+      <path d="M1595 1008H1641"/>
+      <path d="M1595 1130H1641"/>
+      <path d="M2102 1008H2176"/>
+      <path d="M2102 1130H2176"/>
+    </g>
+    <g class="figure-flow-step">
+      <rect x="1479" y="650" width="778" height="211" rx="8"/>
+      <path d="M1763 773H1778"/>
+      <path d="M1818 773H1847"/>
+      <path d="M1865 969V990"/>
+    </g>
+    <g class="figure-flow-step">
+      <rect x="747" y="652" width="306" height="320" rx="4"/>
+      <rect x="1089" y="652" width="307" height="320" rx="4"/>
+      <rect x="406" y="1034" width="301" height="81" rx="5"/>
+      <path class="figure-flow-branch" d="M1479 1145H1432V1010"/>
+      <path d="M1479 1010H1432V566H898V575"/>
+      <path d="M1242 566V575"/>
+      <path d="M898 972V982H728V1022"/>
+      <path class="figure-flow-branch" d="M1242 972V982H898"/>
+    </g>
+    <g class="figure-flow-step">
+      <rect x="60" y="1139" width="764" height="115" rx="4"/>
+      <rect x="999" y="1038" width="398" height="294" rx="4"/>
+      <path d="M564 1079V1123H442V1137"/>
+      <path d="M824 1208H862"/>
+      <path d="M952 1208H995"/>
+    </g>
+  </g>
+</svg>
+<button data-region="engine" aria-label="Inspect Proxy Engine"></button>
+<button data-region="compiler" aria-label="Inspect Interaction Proxy Compilation"></button>
+<button data-region="renderer" aria-label="Inspect Video Renderer"></button>
+<button data-region="identity" aria-label="Inspect Appearance and Identity Binding"></button></div>
+<figcaption><p id="figure-note" aria-live="polite">Combat execution determines the interaction proxy. Character and arena references supply appearance. Both condition the same video renderer.</p>
+<div class="edit-evidence" id="rule-evidence" hidden>
+<div class="evidence-head"><h3>Damage at frame 66</h3><div role="group" aria-label="Damage multiplier"><button data-damage="default" aria-pressed="true">1.0×</button><button data-damage="amplified" aria-pressed="false">1.5×</button></div></div>
+<div class="evidence-pair"><figure><img id="damage-proxy" src="media/method/default-proxy.webp" loading="lazy" alt="Defender health encoded in the orange proxy bar"><figcaption>Compiled proxy</figcaption></figure><figure><img id="damage-rgb" src="media/method/default.webp" loading="lazy" alt="Rendered gameplay and health display at frame 66"><figcaption>Rendered frame</figcaption></figure></div>
+<p>The two rollouts use the same inputs and appearance. Switch the multiplier and compare the defender’s orange proxy bar with the health display in RGB.</p></div>
+<div class="edit-evidence" id="appearance-evidence" hidden><div class="evidence-head"><h3>Binding a fighter reference</h3></div><div class="evidence-triple"><figure><img src="media/method/naruto-reference.webp" loading="lazy" alt="Naruto character reference"><figcaption>Character reference</figcaption></figure><figure><img src="media/method/naruto-before.webp" loading="lazy" alt="Naruto in the generated exchange at frame 8"><figcaption>Rendered · frame 8</figcaption></figure><figure><img src="media/method/naruto-after.webp" loading="lazy" alt="The same fighter at frame 52"><figcaption>Rendered · frame 52</figcaption></figure></div><p>The reference and the fighter’s proxy regions share an identity embedding. The paper’s Naruto rollout shows the reference carried across poses.</p></div>
+<div class="figure-guide"><a href="media/method/figure2.pdf" target="_blank" rel="noopener">Open original figure (PDF)</a></div></figcaption></figure>
+</section>
+<section id="results" aria-labelledby="eval-title"><h2 id="eval-title">Evaluation</h2>
+<div class="eval-tabs" role="group" aria-label="Evaluation tables"><button data-table="models" aria-pressed="true">World models</button><button data-table="control" aria-pressed="false">Control representations</button><button data-table="rules" aria-pressed="false">Rule interventions</button></div><div id="eval-models"><div class="eval-scroll"><table><caption>Comparison with adapted game world models</caption><thead><tr><th scope="col">Method</th><th scope="col">Move ↑</th><th scope="col">Attack ↑</th><th scope="col">Skill ↑</th><th scope="col">Reaction ↑</th><th scope="col">HP MAE ↓</th><th scope="col">Char. adherence ↑</th><th scope="col">Scene adherence ↑</th><th scope="col">Char. DINO ↑</th><th scope="col">Scene DINO ↑</th></tr></thead><tbody><tr><th scope="row">H3-WORLD</th><td>43.85</td><td>62.61</td><td>47.58</td><td>48.25</td><td>8.75</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">ReactiveGWM v1</th><td>70.15</td><td>78.98</td><td>48.55</td><td>35.56</td><td>4.59</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">ReactiveGWM v2</th><td>50.24</td><td>59.70</td><td>16.67</td><td>49.21</td><td>4.65</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">H3-WORLD + Ref.</th><td>36.91</td><td>62.70</td><td>42.03</td><td>42.22</td><td>7.57</td><td>88.10</td><td>100.00</td><td>0.47</td><td>0.68</td></tr><tr><th scope="row">ReactiveGWM v1 + Ref.</th><td>63.16</td><td>85.53</td><td>53.86</td><td>33.97</td><td>4.79</td><td>89.29</td><td>100.00</td><td>0.50</td><td>0.64</td></tr><tr><th scope="row">ReactiveGWM v2 + Ref.</th><td>72.22</td><td>74.10</td><td>34.78</td><td>57.14</td><td>4.04</td><td>91.67</td><td>100.00</td><td>0.41</td><td>0.65</td></tr><tr><th scope="row">Fight World Model</th><td>99.78</td><td>99.24</td><td>99.06</td><td>99.79</td><td>0.15</td><td>99.12</td><td>100.00</td><td>0.60</td><td>0.72</td></tr></tbody></table></div><p>+ Ref. adds the reference-conditioning branch. Dashes indicate metrics that do not apply.</p></div><div id="eval-control" hidden><div class="eval-scroll"><table><caption>Interaction fidelity across control representations</caption><thead><tr><th scope="col">Conditioning</th><th scope="col">Move ↑</th><th scope="col">Attack ↑</th><th scope="col">Skill ↑</th><th scope="col">Reaction ↑</th><th scope="col">HP MAE ↓</th><th scope="col">J ↑</th></tr></thead><tbody><tr><th scope="row">Actions Only</th><td>70.27</td><td>56.22</td><td>58.64</td><td>74.43</td><td>3.42</td><td>34.18</td></tr><tr><th scope="row">Actions + Text</th><td>71.71</td><td>68.40</td><td>57.35</td><td>80.16</td><td>3.07</td><td>46.37</td></tr><tr><th scope="row">Spatial Proxy</th><td>99.19</td><td>92.27</td><td>46.58</td><td>78.28</td><td>2.31</td><td>33.46</td></tr><tr><th scope="row">Spatial Proxy + State Tokens</th><td>94.48</td><td>91.23</td><td>82.42</td><td>87.17</td><td>1.23</td><td>63.28</td></tr><tr><th scope="row">Spatial Proxy + Text</th><td>71.71</td><td>68.40</td><td>57.35</td><td>80.16</td><td>3.07</td><td>46.37</td></tr><tr><th scope="row">Fight World Model</th><td>99.78</td><td>99.24</td><td>99.06</td><td>99.79</td><td>0.15</td><td>98.48</td></tr></tbody></table></div></div><div id="eval-rules" hidden><div class="comparisons"><figure><img src="media/method/reduced.webp" loading="lazy" alt="Reduced damage rollout at frame 66"><figcaption>0.5× <span>Reduced damage</span></figcaption></figure><figure><img src="media/method/default.webp" loading="lazy" alt="Default damage rollout at frame 66"><figcaption>1.0× <span>Default damage</span></figcaption></figure><figure><img src="media/method/amplified.webp" loading="lazy" alt="Amplified damage rollout at frame 66"><figcaption>1.5× <span>Amplified damage</span></figcaption></figure></div><p class="compare-note">Three damage settings at frame 66. The table reports results across the evaluation set.</p><div class="eval-scroll"><table><caption>Interaction fidelity under rule changes</caption><thead><tr><th scope="col">Rule</th><th scope="col">State tokens · HP MAE ↓</th><th scope="col">State tokens · J<sub>rule</sub> ↑</th><th scope="col">Text · HP MAE ↓</th><th scope="col">Text · J<sub>rule</sub> ↑</th><th scope="col">FWM · HP MAE ↓</th><th scope="col">FWM · J<sub>rule</sub> ↑</th></tr></thead><tbody><tr><th scope="row">Default</th><td>1.87</td><td>89.26</td><td>2.42</td><td>76.38</td><td>0.16</td><td>100.00</td></tr><tr><th scope="row">Reduced dmg.</th><td>1.63</td><td>74.62</td><td>3.17</td><td>56.28</td><td>0.18</td><td>97.76</td></tr><tr><th scope="row">Amplified dmg.</th><td>2.48</td><td>65.37</td><td>4.86</td><td>43.71</td><td>0.22</td><td>98.84</td></tr><tr><th scope="row">Immunity</th><td>4.28</td><td>49.36</td><td>8.73</td><td>24.18</td><td>0.21</td><td>99.92</td></tr><tr><th scope="row">Lifesteal</th><td>5.67</td><td>37.42</td><td>10.46</td><td>16.83</td><td>0.19</td><td>99.87</td></tr></tbody></table></div></div></section>
+</div></main></body></html>
