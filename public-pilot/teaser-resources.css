@@ -1,0 +1,33 @@
+/* Compact project resources, centered above the teaser entry prompt. */
+#experience .masthead #menu-toggle{margin-left:auto}
+.teaser-resources{--icon-ink:#111719;position:absolute;z-index:4;left:50%;bottom:134px;transform:translateX(-50%);display:flex;align-items:center;gap:28px;width:max-content}
+.resource-link{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;min-height:36px;margin:0;padding:8px 0;background:none;border:0;border-radius:0;color:#aab3b1;text-decoration:none;cursor:pointer;font:10px/1.4 var(--mono);letter-spacing:.025em;white-space:nowrap;transition:color 160ms ease}
+.resource-icon{display:block;width:18px;height:20px;flex-shrink:0;fill:currentColor;color:#c4cbc6;filter:drop-shadow(1.5px 1.5px 0 var(--accent));shape-rendering:geometricPrecision}
+.film-icon{width:21px}
+.resource-link:after{content:'';position:absolute;bottom:2px;left:27px;width:22px;height:1px;background:var(--accent);transform:scaleX(0);transition:transform 150ms ease}
+.resource-link:hover,.resource-link:focus-visible{color:#edf0e7;outline:none}
+.resource-link:hover:after,.resource-link:focus-visible:after{transform:scaleX(1)}
+.resource-link:hover .resource-icon,.resource-link:focus-visible .resource-icon{color:#edf0e7;filter:drop-shadow(2px 2px 0 var(--accent))}
+.advance{bottom:44px}
+@media(min-width:701px) and (max-width:1100px){.resource-link{font-size:9px}}
+@media(min-width:701px) and (max-height:740px){
+ .titlebox{top:22%;padding-top:20px}
+ .teaser-credits{margin-top:18px}
+ .credit-institutions{margin-top:12px}
+ .teaser-resources{bottom:108px}
+ .advance{bottom:30px}
+}
+@media(max-width:700px){
+ .titlebox{top:22%;padding-top:20px}
+ .teaser-resources{bottom:174px;gap:16px}
+ .resource-link{gap:6px;font-size:8px;letter-spacing:0}
+ .resource-icon{width:15px;height:17px}.film-icon{width:18px}
+ .advance{bottom:87px}
+}
+@media(max-width:700px) and (max-height:750px){
+ .titlebox{top:17%;padding-top:14px}
+ .teaser-credits{margin-top:17px}
+ .teaser-resources{bottom:151px}
+ .advance{bottom:75px}
+}
+@media(prefers-reduced-motion:reduce){.resource-link,.resource-link:after{transition:none}}
