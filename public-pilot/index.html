@@ -4,10 +4,22 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Fight World Model — Customizable Combat Through Visual Interaction Proxies</title>
   <meta name="description" content="Customizable combat through visual interaction proxies. An interactive Fight World Model teaser.">
-  <script>try{const q=new URLSearchParams(location.search),r=document.documentElement;const impact=q.get('opening')==='impact';if(q.get('intro')==='replay'){sessionStorage.removeItem(impact?'fwm-intro-seen-impact-v30':'fwm-intro-seen');const u=new URL(location.href);u.searchParams.delete('intro');history.replaceState(history.state,'',u);}r.dataset.introVariant=impact?'impact':'signal';if(!q.has('chapter')&&!sessionStorage.getItem(impact?'fwm-intro-seen-impact-v30':'fwm-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.dataset.intro='pending';}catch{}</script>
+  <script>
+    try {
+      const q=new URLSearchParams(location.search),r=document.documentElement;
+      const variant=q.get('opening')==='impact'?'impact':q.get('opening')==='signal'?'signal':'direct';
+      const key=variant==='direct'?'fwm-intro-seen-direct-v1':variant==='impact'?'fwm-intro-seen-impact-v30':'fwm-intro-seen';
+      if(q.get('intro')==='replay'){
+        sessionStorage.removeItem(key);
+        const u=new URL(location.href);u.searchParams.delete('intro');history.replaceState(history.state,'',u);
+      }
+      r.dataset.introVariant=variant;
+      if(!q.has('chapter')&&!sessionStorage.getItem(key)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.dataset.intro='pending';
+    } catch {}
+  </script>
   <link rel="preload" as="font" type="font/woff2" href="fonts/DepartureMono-Regular.woff2" crossorigin><link rel="preload" as="image" href="assets/duo-reference-blue-v11.png"><link rel="preload" as="image" href="assets/fist-complete-v12.png">
-  <link rel="preload" as="image" href="assets/fist-inbetween-v40.png"><link rel="stylesheet" href="teaser.css?v=v38-half-65"><script defer src="glitch.js?v=static-half-55"></script><script defer src="fracture.js?v=static-half-55"></script><script defer src="motion.js?v=horizontal-19"></script><script defer src="recovery.js?v=static-half-55"></script><script defer src="menu-art.js?v=v38-half-65"></script><script defer src="teaser.js?v=v38-half-65"></script>
-<link rel="stylesheet" href="pilot.css?v=menu-fit-64"><script defer src="pilot.js?v=intro-27"></script><script defer src="intro.js?v=static-half-55"></script><link rel="stylesheet" href="teaser-resources.css?v=footer-align-4"></head>
+  <link rel="preload" as="image" href="assets/fist-inbetween-v40.png"><link rel="stylesheet" href="teaser.css?v=v38-half-65"><script defer src="glitch.js?v=static-half-55"></script><script defer src="fracture.js?v=static-half-55"></script><script defer src="motion.js?v=horizontal-19"></script><script defer src="recovery.js?v=direct-entry-1"></script><script defer src="menu-art.js?v=v38-half-65"></script><script defer src="teaser.js?v=v38-half-65"></script>
+<link rel="stylesheet" href="pilot.css?v=direct-entry-1"><script defer src="pilot.js?v=intro-27"></script><script defer src="intro.js?v=direct-entry-1"></script><link rel="stylesheet" href="teaser-resources.css?v=footer-align-4"></head>
 <body data-state="idle" data-variant="fist" data-palette="klein" data-motion="cut" data-art="print" data-glass="portrait" data-composition="left" data-cover="subdued-deep">
   <section class="intro-film" aria-label="Opening montage" inert><video muted playsinline preload="none" poster="assets/intro-poster-v27.jpg" aria-label="Tekken, Dead or Alive and customized Street Fighter combat"></video><button class="intro-skip" type="button">SKIP INTRO →</button></section>
   <svg class="filters" aria-hidden="true"><defs>

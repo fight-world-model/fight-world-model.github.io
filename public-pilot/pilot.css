@@ -129,3 +129,7 @@ html[data-recovery] .cover-plane > .duo{transform:translateX(var(--recovery-slip
 #advance:focus-visible .enter-mark{border-color:var(--accent);background:var(--accent)}
 /* Change ink and selection backing together, avoiding a blank label for one frame. */
 #experience .command nav a{transition:transform 130ms ease}
+
+/* Direct entry: never flash the montage poster while assets decode. */
+html[data-intro-variant=direct] .intro-film video,
+html[data-intro-variant=direct] .intro-film .intro-skip{visibility:hidden}

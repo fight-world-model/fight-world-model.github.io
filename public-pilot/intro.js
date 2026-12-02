@@ -1,9 +1,10 @@
-/* Three-second entry montage, played once per tab session, never a history stop. */
+/* Once-per-tab entry: short title signal by default; montage retained for comparison. */
 (() => {
   const root=document.documentElement,layer=document.querySelector('.intro-film');
   if(!root.dataset.intro)return;
   const impactVariant=root.dataset.introVariant==='impact';
-  const seenKey=impactVariant?'fwm-intro-seen-impact-v30':'fwm-intro-seen';
+  const directVariant=root.dataset.introVariant==='direct';
+  const seenKey=directVariant?'fwm-intro-seen-direct-v1':impactVariant?'fwm-intro-seen-impact-v30':'fwm-intro-seen';
   const video=layer.querySelector('video'),experience=document.querySelector('#experience');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let done=false,finished=false,started=false,deadline,watchdog;
@@ -36,6 +37,21 @@
   document.addEventListener('visibilitychange',visibility);
   reduced.addEventListener('change',reduce);
   layer.querySelector('button').addEventListener('click',()=>end(false));
+  if(directVariant){
+    layer.setAttribute('aria-label','Title signal');
+    // Decode the actual title and portrait before the short reveal. A bounded
+    // wait keeps a failed asset from holding navigation behind the overlay.
+    const artwork=[...document.querySelectorAll('.cover-plane > .duo,.cover-plane > .titlebox h1 img')];
+    Promise.race([
+      Promise.all([window.fwmRecovery.ready,...artwork.map(img=>img.decode().catch(()=>{}))]),
+      new Promise(resolve=>setTimeout(resolve,600))
+    ]).then(()=>{
+      if(done||finished)return;
+      started=true;remember();root.dataset.intro='leaving';
+      window.fwmRecovery.play({host:layer,blackHold:120,loadingCue:false,playbackRate:1460/920,onDone:()=>{done=true;finish();}});
+    });
+    return;
+  }
   video.addEventListener('playing',()=>{
     if(done){video.pause();return;}started=true;remember();root.dataset.intro='playing';clearTimeout(deadline);
     clearTimeout(watchdog);watchdog=setTimeout(()=>end(false),4200);
