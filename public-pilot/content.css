@@ -53,7 +53,7 @@ html[data-pilot-suspended=true] .research-chapters{visibility:hidden}
 #lab .player-rail .controller,#rules .player-rail .controller{gap:9px;padding:8px 4px}
 #rules{padding-block:24px}
 #rules .rule-intro{margin-bottom:12px;gap:22px;flex-wrap:nowrap}
-#rules .rule-intro p:last-child{font-size:13px;line-height:1.45;margin:0;max-width:52ch}
+#rules .rule-intro>p{font-size:13px;line-height:1.45;margin:0;max-width:52ch}
 #rules .rule-intro .eyebrow{margin-bottom:7px}
 #rules .rule-choices{margin-top:0}
 #rules .rule-note{font-size:12px;line-height:1.4;margin:10px 0 12px;max-width:none}
@@ -78,7 +78,7 @@ html[data-pilot-suspended=true] .research-chapters{visibility:hidden}
 #rules .player-rail>output{grid-column:2;grid-row:4;font-size:10px;padding:0 7px 4px}
 #rules .gallery-toolbar{padding-block:6px}
 @media(max-width:900px){
- #rules .rule-intro{display:grid;gap:14px}#rules .rule-intro p:last-child{max-width:none}
+ #rules .rule-intro{display:grid;gap:14px}#rules .rule-intro>p{max-width:none}
  #rules .gallery-picture,#rules .gallery-picture.stacked{width:min(100%,calc(285px * var(--ratio)))}
 }
 @media(max-width:600px){
