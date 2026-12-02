@@ -12,7 +12,7 @@ The approved public-v2 shell opens at the site root. The reader and UI modules r
 - Sync the root entry after shell HTML changes: `python3 scripts/sync-entry.py`.
 - Reader source: `source/reader-source.html`.
 
-The default menu uses the V38 title/glass transition and fixed half-lift artwork. Pose experiment controls are excluded. The short intro and all replay assets are included locally. Full original demo films are independent assets in the `v2-media` GitHub Release; the player uses `no-opening.mp4`.
+The default menu uses the V38 title/glass transition and fixed half-lift artwork. Pose experiment controls are excluded. The short intro and all replay assets are included locally. Full original demo films are independent assets in the `v2-media` GitHub Release; the player uses `demo-opening.mp4`, including the opening 3D-game montage (02:04).
 
 ## Publishing and rollback
 
