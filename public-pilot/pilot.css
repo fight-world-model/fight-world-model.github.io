@@ -53,6 +53,23 @@ body[data-state=menu] .menu-film-mark{animation:menu-film-icon-rgb 5.2s steps(1,
 @media(prefers-reduced-motion:reduce){body[data-state=menu] .menu-film-text,body[data-state=menu] .menu-film-text::after,body[data-state=menu] .menu-film-mark{animation:none}.menu-film-label,.menu-film-mark{transition:none}}
 @media(max-width:700px){.menu-film{margin:16px 0 0 20px;width:min(260px,calc(100% - 20px));font-size:11px;padding-top:12px}}
 @media(max-height:750px) and (min-width:701px){.menu-film{margin-top:12px;padding-top:10px}}
+/* Reserve room for the description, film prompt and fixed palette rail.
+   Width alone cannot size a five-row menu in a narrow, short browser pane. */
+@media(min-width:701px){
+ .command nav a{font-size:clamp(28px,min(5.8vw,8.9svh,calc((82svh - 290px)/5.4)),110px)}
+}
+@media(max-width:700px){
+ .command{top:clamp(132px,calc(100svh - 580px),23svh)}
+ .command nav a{font-size:clamp(28px,min(10vw,calc((82svh - 326px)/5.4)),65px)}
+}
+/* Very short panes retain readable controls in a scrollable foreground. */
+@media(max-height:540px){
+ .command{top:95px;bottom:76px;width:min(620px,93%);overflow-y:auto;overscroll-behavior:contain;padding:32px 22px 10px 12px;scrollbar-width:thin;scrollbar-color:#66706d transparent}
+ .command nav a{font-size:32px}
+ .command-caption{margin-top:0}
+ .chapter-note{margin-top:18px}
+}
+@media(max-height:540px) and (max-width:420px){.command{top:132px}}
 #resume-chapter{position:fixed;z-index:25;right:3.4vw;bottom:24px;border:1px solid #7a8584;box-shadow:3px 3px 0 var(--accent);background:#111719;color:var(--paper);font:12px var(--mono);padding:10px 16px}
 .pilot-transition{position:fixed;inset:0;z-index:55;background:#101719;pointer-events:none;visibility:hidden;clip-path:polygon(0 0,0 0,0 100%,0 100%);display:flex;align-items:center;padding:0 10vw;overflow:hidden}
 .pilot-transition::before{content:'';position:absolute;width:10px;right:15%;top:-20%;height:140%;background:var(--accent);transform:rotate(17deg)}
