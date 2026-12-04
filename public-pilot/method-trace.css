@@ -1,0 +1,88 @@
+/* The original Figure 2 is the artwork. Only illumination, routes and transport are added. */
+#method .trace-study #figure-flow,#method .trace-study .diagram>[data-region]{display:none}
+#method .trace-study .diagram>img{filter:none;opacity:1;transform:none}
+#method .trace-study .method-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;--route-ink:var(--pilot-accent)}
+#method .trace-study .method-veil{fill:#f1f1eb;opacity:.73;transition:opacity .5s}
+#method .trace-study .method-focus rect{animation:trace-light .35s ease-out both}
+#method .trace-study .trace-route-halo{stroke:#fafbf8;stroke-width:7;fill:none;stroke-linecap:butt;stroke-linejoin:round}
+#method .trace-study .trace-route{stroke:var(--route-ink);stroke-width:1.5;fill:none;stroke-linecap:butt;stroke-linejoin:round;opacity:.85}
+#method .trace-study .trace-packet{stroke:var(--route-ink);stroke-width:4;fill:none;stroke-linecap:butt;stroke-dasharray:95 905;stroke-dashoffset:1000;opacity:0}
+#method .trace-study.trace-running .trace-packet{opacity:1;animation:trace-transmit 1.65s cubic-bezier(.3,0,.7,1) infinite}
+#method .trace-study .trace-accent{fill:#47c0cb;mix-blend-mode:multiply;opacity:.2}
+#method .trace-study.trace-running .trace-accent{animation:trace-register 1.6s ease-in-out infinite}
+#method .trace-study[data-trace-mode=rule] .trace-accent{fill:#dd9e43}
+#method .trace-study.trace-complete .method-veil{opacity:.23}
+#method .trace-study.trace-complete .method-paths{opacity:.5}
+#method .trace-study{padding-block:12px}
+#method .trace-study .figure-choices{margin-bottom:0;padding-bottom:8px}
+#method .trace-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;border-bottom:0;margin-bottom:0;padding:3px 0 0;font-family:'FWM Terminal',monospace}
+#method .trace-steps{display:flex;gap:8px;align-items:center;min-width:0}
+#method .trace-controls button{border:0;border-radius:0;background:transparent;color:#738288;box-shadow:none;padding:5px 0 3px;font:10px/1.5 'FWM Terminal',monospace;white-space:nowrap;cursor:pointer}
+#method .trace-steps button>span{display:inline-block;margin-right:8px;opacity:.6;font-size:9px}
+#method .trace-steps button{padding-inline:6px}
+#method .trace-steps button[aria-pressed=true]{background:#172025;color:#f1f0e8;box-shadow:2px 2px 0 var(--pilot-accent)}
+#method .trace-steps button[aria-pressed=true]>span{color:#c7d0f9;opacity:1}
+#method .trace-steps button.complete{color:#283c42}
+#method .trace-transport{display:flex;align-items:center;gap:15px;padding-left:14px;border-left:1px solid #d5dcdb}
+#method .trace-transport button{font-size:9px}
+#method .trace-controls button:hover{color:var(--pilot-accent)}
+#method .trace-steps button[aria-pressed=true]:hover{color:#f1f0e8}
+#method .trace-controls button:focus-visible{outline:2px solid var(--pilot-accent);outline-offset:3px}
+#method .trace-narration{display:flex;align-items:baseline;gap:9px;min-width:0;padding-left:14px;border-left:1px solid #d5dcdb;font:12px/1.5 'FWM Terminal',monospace;color:#34484f}
+#method .trace-narration-label{flex:none;color:var(--pilot-accent);font-size:9px;letter-spacing:.06em}
+#method .trace-narration-text{min-width:0;text-wrap:pretty}
+@keyframes trace-transmit{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@keyframes trace-light{from{opacity:.3}to{opacity:1}}
+@keyframes trace-register{0%,100%{opacity:.08}45%{opacity:.38}}
+@media(max-width:1100px){
+ #method .trace-controls{grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px}
+ #method .trace-steps{grid-column:1;grid-row:1;gap:8px}
+ #method .trace-transport{grid-column:2;grid-row:1}
+ #method .trace-narration{grid-column:1/-1;grid-row:2;border-left:0;padding:2px 0 4px}
+}
+@media(max-width:650px){
+ #method .trace-controls{grid-template-columns:1fr}
+ #method .trace-steps{grid-column:1;grid-row:1;justify-content:space-between;gap:8px}
+ #method .trace-controls button{font-size:9px}
+ #method .trace-steps button>span{display:block;font-size:8px;margin-right:0}
+ #method .trace-narration{grid-column:1;grid-row:2;font-size:10px}
+ #method .trace-transport{grid-column:1;grid-row:3;justify-self:end;border-left:0;padding:0}
+}
+@media(prefers-reduced-motion:reduce){#method .trace-study *{animation:none!important;transition:none!important}}
+
+/* The complete window shadow separates along its down-right depth axis. */
+#method .trace-study .method-idle-shadows{fill:var(--pilot-accent);opacity:.8;pointer-events:none}
+#method .trace-study .method-idle-glitch{opacity:0;pointer-events:none}
+#method .trace-study .method-idle-glitch.is-bursting{animation:trace-idle-slip 340ms steps(1,end) both,trace-shadow-shift 340ms steps(1,end) both}
+#method .trace-study .method-idle-shadows.is-bursting{animation:trace-shadow-shift 340ms steps(1,end) both}
+@keyframes trace-shadow-shift{0%,48%,100%{transform:translate(0,0)}8%,59%{transform:translate(var(--shadow-travel),var(--shadow-travel))}32%,83%{transform:translate(calc(var(--shadow-travel)*.5),calc(var(--shadow-travel)*.5))}}
+@keyframes trace-idle-slip{0%{opacity:0}8%{opacity:1}32%{opacity:.8}48%{opacity:0}59%{opacity:1}83%{opacity:.7}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#method .trace-study .method-idle-glitch{display:none}}
+
+/* Secondary card depth is quieter; the animation is inherited from the shared groups. */
+#method .trace-study .method-idle-shadows [data-depth=card]{opacity:.65}
+#method .trace-study .method-idle-glitch [data-depth=card]{opacity:.8}
+
+/* The incoming connection stays readable independently of the dimmed source image. */
+#method .trace-study .method-engine-connection{color:#858d97}
+#method .trace-study .method-engine-connection.is-active{color:var(--pilot-accent)}
+#method .trace-study .trace-engine-line{fill:none;stroke:currentColor;stroke-width:1.5}
+#method .trace-study .trace-engine-head{fill:currentColor}
+
+/* Intervention stays inside the original Rules card and shares the walkthrough clock. */
+#method .trace-study .trace-rule-tag{font:600 19px Consolas,monospace;fill:var(--pilot-accent)}
+#method .trace-study .trace-rule-code{font:17px Consolas,monospace;fill:#71717c}
+
+#method .trace-study .trace-rule-reference{font:12px Consolas,monospace;fill:#626f78}
+
+/* One readable size and baseline for the entire process strip. */
+#method .trace-controls{--trace-ui-size:11px}
+#method .trace-controls :is(button,button>span,.trace-narration,.trace-narration-label){font-size:var(--trace-ui-size);line-height:1.5}
+#method .trace-controls .trace-narration{align-items:center}
+#method .trace-controls .trace-narration-label{letter-spacing:0}
+@media(max-width:650px){#method .trace-controls{--trace-ui-size:10px}}
+@media(max-width:380px){
+ #method .trace-controls .trace-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+ #method .trace-controls .trace-steps button{text-align:left}
+ #method .trace-controls .trace-steps button>span{display:inline-block;margin-right:6px}
+}
