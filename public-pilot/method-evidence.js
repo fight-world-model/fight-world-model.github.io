@@ -7,8 +7,8 @@
     const svg=document.createElementNS(ns,'svg');
     svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('class',className);
     svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
-    const image=document.createElementNS(ns,'image');
-    for(const [key,value]of Object.entries({href:'media/method/figure2.webp',x:-x,y:-y,width:2400,height:1372}))image.setAttribute(key,value);
+    const image=document.createElementNS(ns,'use');
+    for(const [key,value]of Object.entries({href:'#method-figure-source',x:-x,y:-y}))image.setAttribute(key,value);
     svg.append(image);return svg;
   }
   function windowPanel(title,items,kind){

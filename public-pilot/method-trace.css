@@ -1,6 +1,6 @@
 /* The original Figure 2 is the artwork. Only illumination, routes and transport are added. */
 #method .trace-study #figure-flow,#method .trace-study .diagram>[data-region]{display:none}
-#method .trace-study .diagram>img{filter:none;opacity:1;transform:none}
+#method .trace-study .diagram>img{filter:none;opacity:1;transform:none;clip-path:url(#method-base-region)}
 #method .trace-study .method-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;--route-ink:var(--pilot-accent)}
 #method .trace-study .method-veil{fill:#f1f1eb;opacity:.73;transition:opacity .5s}
 #method .trace-study .method-focus rect{animation:trace-light .35s ease-out both}

@@ -6,17 +6,26 @@
   const ns='http://www.w3.org/2000/svg',create=(name,attrs={})=>{const el=document.createElementNS(ns,name);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);return el};
   const svg=create('svg',{viewBox:'0 0 2400 1372',class:'method-motion','aria-hidden':'true'});
   svg.innerHTML='<defs><mask id="method-light"><rect width="2400" height="1372" fill="white"/><g class="method-context"/><g class="method-focus"/></mask></defs><rect class="method-veil" width="2400" height="1372" mask="url(#method-light)"/><g class="method-paths"/><g class="method-accents"/>';
-  // Reallocate a modest amount of the compiler's right-side whitespace to the incoming connection.
-  // Clip and translate the existing image at 1:1 scale: type, icons and internal spacing
-  // stay unchanged. The right frame edge and window controls remain in place.
+  // Compose the fixed layout from disjoint regions of the original raster.
+  // Keep the native image's sampling; clip old compiler pixels out before drawing
+  // the translated region. Small decorations all reuse one SVG image definition.
   const compilerShift=24,compilerLeft=526+compilerShift,compilerRight=2377;
-  const art=create('g',{class:'method-layout-art'}),artSource=diagram.querySelector('img').src;
-  const imageSlice=(x,y,w,h,dx=x)=>{
+  const original=diagram.querySelector('img'),defs=svg.querySelector('defs');
+  defs.append(create('image',{id:'method-figure-source',href:original.src,width:2400,height:1372}));
+  const baseClip=create('clipPath',{id:'method-base-region',clipPathUnits:'objectBoundingBox'});
+  baseClip.append(create('path',{d:`M0 0H1V1H0Z M${504/2400} ${18/1372}H${2364/2400}V${556/1372}H${504/2400}Z`,'clip-rule':'evenodd'}));
+  const compilerClip=create('clipPath',{id:'method-compiler-region',clipPathUnits:'userSpaceOnUse'});
+  compilerClip.append(create('path',{d:'M526 18H2340V556H526Z M2260 28H2340V78H2260Z','clip-rule':'evenodd'}));
+  defs.append(baseClip,compilerClip);
+  const art=create('g',{class:'method-layout-art'});
+  const imageSlice=(x,y,w,h,dx=x,clipId)=>{
     const slice=create('svg',{x:dx,y,width:w,height:h,viewBox:`${x} ${y} ${w} ${h}`,overflow:'hidden'});
-    slice.append(create('image',{href:artSource,width:2400,height:1372}));return slice;
+    const image=create('use',{href:'#method-figure-source'});
+    if(clipId)image.setAttribute('clip-path',`url(#${clipId})`);
+    slice.append(image);return slice;
   };
-  art.append(create('rect',{x:504,y:18,width:1860,height:538,fill:'#fff'}),
-    imageSlice(526,18,2364-compilerLeft,538,compilerLeft),imageSlice(2284,28,80,50));
+  art.append(create('rect',{x:504,y:18,width:compilerLeft-504,height:538,fill:'#fff'}),
+    imageSlice(526,18,2364-compilerLeft,538,compilerLeft,'method-compiler-region'),imageSlice(2284,28,80,50));
   svg.insertBefore(art,svg.querySelector('.method-veil'));
   svg.dataset.compilerShift=compilerShift;
   // Paths use the same source coordinates as the figure. Translate only compiler
