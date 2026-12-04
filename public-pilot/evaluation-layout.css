@@ -1,0 +1,47 @@
+/* Evaluation: the same paper/ink/accent hierarchy, with quiet numeric comparison. */
+#results .eval-scroll{--eval-inline-padding:18px;border:1px solid #172025;border-radius:0;background:var(--pilot-paper);box-shadow:4px 4px 0 var(--pilot-accent);margin-bottom:20px;scrollbar-color:#87959d #e4e8e8}
+#results .eval-scroll table{table-layout:fixed;margin:0;font:400 14px/1.45 Consolas,'SFMono-Regular','Liberation Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
+#results .eval-scroll caption{padding:12px 18px;font:600 14px/1.45 Consolas,monospace;background:#e6e9e9;color:#26363e;border-bottom:1px solid #172025;text-align:left}
+#results .eval-scroll :is(th,td){padding:11px 18px;vertical-align:middle;border-bottom:1px solid #c5cdcf}
+#results .eval-scroll thead th{font-size:12px;font-weight:600;line-height:1.45;text-align:right;background:#172025;color:#f1f0e8}
+#results .eval-scroll thead tr>:first-child{ text-align:left }
+#results .eval-scroll tbody th{font-size:14px;font-weight:400;text-align:left}
+#results .eval-scroll tbody td{white-space:nowrap;text-align:right}
+#results .eval-scroll sub{font-size:.75em;line-height:0;vertical-align:sub}
+#eval-models table{min-width:1250px}
+#eval-control table{min-width:850px}
+#eval-rules table{min-width:850px}
+#results #eval-rules .eval-method-groups th{font-size:14px;padding-block:10px;border-bottom:1px solid #657178}
+#results #eval-rules .eval-method-groups th:not([rowspan]){text-align:center}
+#results #eval-rules .eval-method-groups th+th{border-left:1px solid #657178}
+#results #eval-rules .eval-method-groups .eval-fwm-group{box-shadow:inset 0 3px var(--pilot-accent);color:#fff}
+#results #eval-rules .eval-metrics th{padding-block:7px;text-align:right;color:#c5cfd2;font-weight:400}
+#results #eval-rules .eval-metrics th:nth-child(odd){border-left:1px solid #657178}
+#results #eval-rules tbody tr>:is(:nth-child(2),:nth-child(4),:nth-child(6)){border-left:1px solid #c5cdcf}
+#results #eval-rules tbody td:nth-last-child(-n+2){background:#e2e8ee;color:#192e43}
+#results #eval-rules tbody tr:hover td:nth-last-child(-n+2){background:#d7e0ec}
+#results .eval-scroll tbody tr:hover{background:#e6eaea}
+#results :is(#eval-models,#eval-control) tbody tr:last-child{background:#e2e8ee;color:#192e43;box-shadow:inset 3px 0 var(--pilot-accent)}
+#results :is(#eval-models,#eval-control) tbody tr:last-child td{font-weight:400}
+#results .comparisons{gap:16px;margin-top:20px}
+#results .comparisons figcaption{display:flex;justify-content:flex-start;align-items:baseline;gap:12px;padding:9px 0;margin-top:0;border-bottom:1px solid #aebbbf;letter-spacing:0;text-transform:none;font:400 12px/1.5 Consolas,monospace}
+#results .comparisons figcaption strong{font:400 20px/1.25 Consolas,monospace;white-space:nowrap;color:#202b31}
+#results .comparisons figcaption span{font:400 12px/1.5 Consolas,monospace;color:#52636b}
+#results .compare-note,#results #eval-models>p{font:400 12px/1.5 Consolas,monospace;color:#64757b;margin:12px 0 16px}
+@media(max-width:680px){
+ #results .eval-scroll{--eval-inline-padding:14px;box-shadow:3px 3px 0 var(--pilot-accent)}
+ #results .eval-scroll :is(th,td){padding-inline:14px}
+ #results .eval-scroll caption{padding:10px 14px;font-size:13px}
+ #results .eval-scroll tbody th{position:sticky;left:0;z-index:1;background:var(--pilot-paper);box-shadow:1px 0 #b8c2c7}
+ #results :is(#eval-models,#eval-control) tbody tr:last-child th{background:#e2e8ee}
+ #results .eval-scroll thead tr:first-child>th:first-child{position:sticky;left:0;z-index:2;box-shadow:1px 0 #657178}
+ #results .comparisons{gap:8px}
+ #results .comparisons figcaption{display:grid;grid-template-rows:auto 2.8em;gap:3px;padding:8px 0;align-items:start}
+ #results .comparisons figcaption strong{font-size:18px}
+ #results .comparisons figcaption span{font-size:11px;line-height:1.4}
+}
+/* Dense model comparison keeps each metric and its direction together. */
+#results #eval-models .eval-scroll :is(th,td){padding-inline:10px}
+#results #eval-models .eval-scroll tr>:first-child{padding-left:18px}
+#results #eval-models .eval-scroll tr>:last-child{padding-right:18px}
+#results #eval-models .eval-scroll thead th{white-space:nowrap}

@@ -24,6 +24,34 @@ assert count == 1, 'Expected one original opening controller'
 src = src.replace('assets/js/gallery.js?v=controller-heading', 'public-pilot/gallery.js?v=return-26')
 src = src.replace('</head>', '<link rel="stylesheet" href="public-pilot/content.css?v=rules-film-59"><link rel="preload" href="public-pilot/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="public-pilot/terminal-type.css?v=return-26"><script defer src="public-pilot/damage-variants.js?v=return-26"></script><script defer src="public-pilot/state-history.js?v=return-26"></script><script defer src="public-pilot/content.js?v=return-26"></script><script defer src="public-pilot/preview-workspace.js?v=return-26"></script><script defer src="public-pilot/results-tour.js?v=return-26"></script><link rel="stylesheet" href="public-pilot/results-world.css?v=return-26"><link rel="stylesheet" href="public-pilot/rules-mirror.css?v=return-26"><script defer src="public-pilot/combat-telemetry.js?v=return-26"></script><script defer src="public-pilot/tekken-events.js?v=return-26"></script><script defer src="public-pilot/combat-history.js?v=return-26"></script><script defer src="public-pilot/tekken-hud.js?v=return-26"></script><script defer src="public-pilot/results-world.js?v=return-26"></script></head>', 1)
 src = src.replace('</head>', '<link rel="stylesheet" href="public-pilot/method-trace.css?v=routes-10"><script defer src="public-pilot/method-trace.js?v=routes-10"></script><link rel="stylesheet" href="public-pilot/method-evidence.css?v=routes-10"><script defer src="public-pilot/method-evidence.js?v=routes-10"></script></head>', 1)
+# Evaluation keeps the original values and uses a shared, explicit column grid.
+for panel, label_width, metrics in [('models', 22, 9), ('control', 28, 6), ('rules', 22, 6)]:
+    start = src.index(f'<div id="eval-{panel}"')
+    end = src.index('</section>', start) if panel == 'rules' else src.index(f'<div id="eval-{"control" if panel == "models" else "rules"}"', start)
+    content = src[start:end]
+    caption_titles = {
+        'models': 'Comparison with Adapted Game World Models',
+        'control': 'Interaction Fidelity across Control Representations',
+        'rules': 'Interaction Fidelity under Rule Changes',
+    }
+    content, caption_count = re.subn(r'<caption>.*?</caption>', f'<caption>{caption_titles[panel]}</caption>', content, count=1)
+    assert caption_count == 1
+    widths = [21.5, 5.5, 6.5, 6, 8, 6.5, 13, 13, 10, 10] if panel == 'models' else [label_width] + [(100-label_width)/metrics] * metrics
+    columns = '<colgroup>' + ''.join(f'<col style="width:{width:.6f}%">' for width in widths) + '</colgroup>'
+    content = content.replace('<table>', '<table>' + columns, 1)
+    if panel == 'rules':
+        head = '<thead><tr class="eval-method-groups"><th scope="col" rowspan="2">Rule</th><th scope="colgroup" colspan="2">State tokens</th><th scope="colgroup" colspan="2">Text</th><th scope="colgroup" colspan="2" class="eval-fwm-group">FWM</th></tr><tr class="eval-metrics">' + ''.join('<th scope="col">HP MAE ↓</th><th scope="col">J<sub>rule</sub> ↑</th>' for _ in range(3)) + '</tr></thead>'
+        content, count = re.subn(r'<thead>.*?</thead>', head, content, count=1)
+        assert count == 1
+        content = re.sub(r'<figcaption>([0-9.]+×) <span>(.*?)</span></figcaption>', r'<figcaption><strong>\1</strong><span>\2</span></figcaption>', content)
+        content = content.replace('Three damage settings at frame 66. The table reports results across the evaluation set.', 'Examples: frame 066. Table metrics: full evaluation set.')
+        # Lead with the quantitative result, matching the other two Evaluation tabs.
+        examples_start = content.index('<div class="comparisons">')
+        table_start = content.index('<div class="eval-scroll">', examples_start)
+        table_end = content.index('</table></div>', table_start) + len('</table></div>')
+        content = content[:examples_start] + content[table_start:table_end] + content[examples_start:table_start] + content[table_end:]
+    src = src[:start] + content + src[end:]
+src = src.replace('</head>', '<link rel="stylesheet" href="public-pilot/evaluation-layout.css?v=eval-4"></head>', 1)
 gallery = (pilot.parent / 'assets/js/gallery.js').read_text()
 source_hook = "    find('.gallery-source').textContent = (item.role ? item.role + '   /   ' : '') + item.label;"
 assert gallery.count(source_hook) == 1
